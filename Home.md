@@ -1,0 +1,10 @@
+
+Esta utilidad consta de 3 clases: / This utility consists of 3 classes:
+
+* ZCL_REF_DDIC --> De un objeto de diccionario devuelve que tablas, estructuras, dominios, etc. utiliza. / From a dictionary object it returns that tables, structures, domains, etc. use.
+* ZCL_REF_SOURCE --> A partir de un programa, clase o función devuelve que objetos usa: objetos del diccionario, programas, clases, funciones, etc. Esta clase usa la clase CL_ABAP_COMPILER para obtener la información en bruto para procesarla posteriormente. En clase que haya objetos que no detecte al no estar implementado puede ser añadido con facilidad. / From a program, class or function, it returns which objects it uses: dictionary objects, programs, classes, functions, etc. This class uses the class CL_ABAP_COMPILER to obtain the raw information to be processed later. In class there are objects that can not be detected because it is not implemented, it can be easily added.
+* ZCL_REF_OBJECT --> Clase que hace uso de las dos clases anteriores para obtener el máximo detalle de los objetos utilizados. Por ejemplo: Si es un programa usa una tabla Z la clase ZCL_REF_SOURCE encontrará la tabla, y a través de la clase ZCL_REF_DDIC se obtendrán sus componentes. / Class that makes use of the two previous classes to obtain the maximum detail of the objects used. For example: If a program uses a Z table, the class ZCL_REF_SOURCE will find the table, and through the class ZCL_REF_DDIC its components will be obtained.
+
+En las tres clases es posible indicarle hasta que nivel de profundidad se quiere buscar sus objetos. / In the three classes it is possible to indicate to him until depth level one wants to look for his objects.
+
+Se ha incluido el programa ZREF_OBJECT_EXAMPLE_1 para demostrar su funcionamiento. / The ZREF_OBJECT_EXAMPLE_1 program has been included to demonstrate its operation.
